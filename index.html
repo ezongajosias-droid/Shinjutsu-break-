@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 La Flamme Interdite - Chinjutsu Break</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0d0f16;
+            color: #e0e6f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(13, 15, 22, 0.95);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #1e2a3a;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: #ff6b00 transparent;
+        }
+
+        header::-webkit-scrollbar {
+            height: 4px;
+        }
+        header::-webkit-scrollbar-thumb {
+            background: #ff6b00;
+            border-radius: 10px;
+        }
+        header::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ff6b00;
+            flex-shrink: 0;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .logo-text i {
+            color: #ff6b00;
+            font-size: 18px;
+        }
+
+        header button {
+            background: transparent;
+            color: #8a9bb8;
+            border: none;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            padding: 8px 14px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 8px;
+        }
+
+        header button i {
+            font-size: 14px;
+        }
+
+        header button:hover {
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            color: #0a0e17;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3);
+        }
+
+        header button.active {
+            color: #ff6b00;
+            border-bottom: 2px solid #ff6b00;
+        }
+
+        .page {
+            display: none;
+            margin-top: 75px;
+            padding: 20px 25px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #e0e6f0;
+        }
+
+        .subtitle {
+            color: #8899bb;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid #1e2a3a;
+            background: #141a26;
+            color: #e0e6f0;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #ff6b00;
+        }
+
+        .search-bar select {
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 1px solid #1e2a3a;
+            background: #141a26;
+            color: #e0e6f0;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .search-bar select:focus {
+            border-color: #ff6b00;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid #1e2a3a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: center;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b00;
+            box-shadow: 0 8px 30px rgba(255, 107, 0, 0.15);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .game-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .game-card h4 {
+            font-size: 15px;
+            color: #e8eef8;
+            margin-bottom: 4px;
+        }
+
+        .game-card .platform {
+            font-size: 12px;
+            color: #6a7b9b;
+        }
+
+        .game-card .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .game-card .badge.psp { background: #00d4ff; color: #0a0e17; }
+        .game-card .badge.android { background: #00ff88; color: #0a0e17; }
+        .game-card .badge.switch { background: #ff6b6b; color: #fff; }
+        .game-card .badge.ps2 { background: #ffd93d; color: #0a0e17; }
+        .game-card .badge.ps3 { background: #6bcb77; color: #0a0e17; }
+        .game-card .badge.wii { background: #4d96ff; color: #fff; }
+        .game-card .badge.vita3k { background: #ff6fb7; color: #fff; }
+        .game-card .badge.pc { background: #a855f7; color: #fff; }
+        .game-card .badge.epsxe { background: #f59e0b; color: #0a0e17; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #141a26;
+            border-radius: 20px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border: 1px solid #1e2a3a;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #6a7b9b;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .modal .icon-big {
+            font-size: 60px;
+            text-align: center;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .modal h2 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #e8eef8;
+        }
+
+        .modal .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .modal .info-item {
+            background: rgba(255,255,255,0.04);
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+
+        .modal .info-item .label {
+            font-size: 11px;
+            color: #6a7b9b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal .info-item .value {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+            color: #e8eef8;
+        }
+
+        .modal .description {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            line-height: 1.6;
+            color: #aabbdd;
+            font-size: 14px;
+        }
+
+        .modal .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            color: #0a0e17;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .modal .btn-download:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 30px rgba(255, 107, 0, 0.4);
+        }
+
+        .modal .btn-texture {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e0e6f0;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            border: 1px solid #1e2a3a;
+        }
+
+        .modal .btn-texture:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ff6b00;
+        }
+
+        .modal .btn-savedata {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e0e6f0;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 100%;
+            justify-content: center;
+            border: 1px solid #1e2a3a;
+        }
+
+        .modal .btn-savedata:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #4d96ff;
+        }
+
+        .modal .password-box {
+            background: rgba(255, 200, 0, 0.1);
+            border: 1px solid #ffd93d;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 10px 0;
+            color: #ffd93d;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .modal .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+        }
+
+        .description-box {
+            background: rgba(255,255,255,0.04);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #1e2a3a;
+            margin: 25px 0;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .description-box strong {
+            color: #ff6b00;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .stats .stat {
+            text-align: center;
+        }
+
+        .stats .stat .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff6b00;
+        }
+
+        .stats .stat .label {
+            font-size: 13px;
+            color: #6a7b9b;
+        }
+
+        .youtube-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video-card {
+            background: rgba(255,255,255,0.04);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #1e2a3a;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff0000;
+            box-shadow: 0 8px 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .video-card iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+
+        .video-card .video-info {
+            padding: 12px 15px;
+        }
+
+        .video-card .video-info h4 {
+            font-size: 14px;
+            color: #e8eef8;
+        }
+
+        .video-card .video-info p {
+            font-size: 12px;
+            color: #6a7b9b;
+        }
+
+        .about-content {
+            background: rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid #1e2a3a;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content .logo-big {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .about-content .title-role {
+            color: #ff6b00;
+            font-size: 20px;
+            margin: 10px 0 20px;
+        }
+
+        .about-content .divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ff6b00, transparent);
+            margin: 25px 0;
+        }
+
+        .about-content .team {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .about-content .team-member {
+            background: rgba(255,255,255,0.03);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid #1e2a3a;
+        }
+
+        .about-content .team-member .name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #e8eef8;
+        }
+
+        .about-content .team-member .role {
+            font-size: 14px;
+            color: #6a7b9b;
+            margin-top: 4px;
+        }
+
+        .about-content .team-member .role i {
+            color: #ff6b00;
+            margin-right: 6px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3a5a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0f16;
+        }
+
+        @media (max-width: 600px) {
+            header button {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+            header button i {
+                font-size: 12px;
+            }
+            .logo-text {
+                font-size: 11px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            .page {
+                padding: 15px;
+                margin-top: 65px;
+            }
+            .modal {
+                padding: 20px;
+            }
+            .modal .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                gap: 20px;
+            }
+            .search-bar {
+                flex-direction: column;
+            }
+            .youtube-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-content {
+                padding: 20px;
+            }
+            .about-content .logo-big {
+                font-size: 50px;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header id="mainHeader">
+    <span class="logo-text"><i class="fas fa-fire"></i> Flamme Interdite</span>
+    <button class="active" data-page="a"><i class="fas fa-home"></i> Accueil</button>
+    <button data-page="b"><i class="fas fa-gamepad"></i> Gameplay</button>
+    <button data-page="c"><i class="fas fa-japanese-flag"></i> Mangas</button>
+    <button data-page="d"><i class="fas fa-futbol"></i> Sports</button>
+    <button data-page="e"><i class="fas fa-compass"></i> Aventures</button>
+    <button data-page="f"><i class="fas fa-fist-raised"></i> Combats</button>
+    <button data-page="g"><i class="fas fa-info-circle"></i> À propos</button>
+</header>
+
+<!-- ACCUEIL -->
+<div id="a" class="page active">
+    <div class="hero">
+        <h1>🔥 La Flamme Interdite</h1>
+        <p class="subtitle"><strong>Chinjutsu Break</strong> - Téléchargez des jeux vidéo de tous types, <strong>100% gratuitement</strong> !</p>
+
+        <div class="description-box">
+            <p>Bienvenue sur <strong>La Flamme Interdite - Chinjutsu Break</strong>, votre plateforme de téléchargement de jeux vidéo pour <strong>tous les appareils</strong> : PC, Android, PSP, PlayStation, Nintendo, et plus encore.</p>
+            <br>
+            <p>Notre site est connecté à des groupes et pages qui publient chaque jour de nouveaux jeux. Retrouvez ici les <strong>dernières sorties</strong> avec leurs liens de téléchargement, textures, savedata et émulateurs.</p>
+            <br>
+            <p><strong>👉 Cliquez sur un jeu pour voir ses détails et télécharger !</strong></p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="number" id="gameCount">0</div>
+                <div class="label">Jeux disponibles</div>
+            </div>
+            <div class="stat">
+                <div class="number">6</div>
+                <div class="label">Catégories</div>
+            </div>
+            <div class="stat">
+                <div class="number">7+</div>
+                <div class="label">Plateformes</div>
+            </div>
+        </div>
+    </div>
+
+    <h2>🎯 Tous les jeux</h2>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Rechercher un jeu..." oninput="filterGames()">
+        <select id="categoryFilter" onchange="filterGames()">
+            <option value="all">Toutes les catégories</option>
+            <option value="Mangas">Mangas</option>
+            <option value="Sports">Sports</option>
+            <option value="Aventures">Aventures</option>
+            <option value="Combats">Combats</option>
+            <option value="Action">Action</option>
+            <option value="Course">Course</option>
+            <option value="Autres">Autres</option>
+        </select>
+        <select id="platformFilter" onchange="filterGames()">
+            <option value="all">Toutes les plateformes</option>
+            <option value="PSP">PSP</option>
+            <option value="Android">Android</option>
+            <option value="Switch">Switch</option>
+            <option value="PS2">PS2</option>
+            <option value="PS3">PS3</option>
+            <option value="Wii">Wii</option>
+            <option value="Vita3K">Vita3K</option>
+            <option value="PC">PC</option>
+            <option value="ePSXe">ePSXe</option>
+        </select>
+    </div>
+
+    <div class="games-grid" id="gamesContainer"></div>
+</div>
+
+<!-- GAMEPLAY -->
+<div id="b" class="page">
+    <h2>🎬 Gameplay</h2>
+    <p class="subtitle">Découvrez les dernières vidéos gameplay</p>
+    <div class="youtube-grid">
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 1" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 2" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 3" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 4" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 5" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+        <div class="video-card">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Gameplay 6" allowfullscreen></iframe>
+            <div class="video-info"><h4>Gameplay du jour</h4><p>Chaîne : Gaming Daily</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- MANGAS -->
+<div id="c" class="page"><h2>📺 Jeux Mangas</h2><div class="games-grid" id="gamesMangas"></div></div>
+
+<!-- SPORTS -->
+<div id="d" class="page"><h2>⚽ Jeux Sports</h2><div class="games-grid" id="gamesSports"></div></div>
+
+<!-- AVENTURES -->
+<div id="e" class="page"><h2>🧭 Jeux Aventures</h2><div class="games-grid" id="gamesAventures"></div></div>
+
+<!-- COMBATS -->
+<div id="f" class="page"><h2>⚔️ Jeux de Combats</h2><div class="games-grid" id="gamesCombats"></div></div>
+
+<!-- À PROPOS -->
+<div id="g" class="page">
+    <div class="about-content">
+        <span class="logo-big">🔥</span>
+        <h2>La Flamme Interdite</h2>
+        <div class="title-role">⚡ Chinjutsu Break ⚡</div>
+        <hr class="divider">
+
+        <div class="team">
+            <div class="team-member">
+                <div class="name">👑 Chris</div>
+                <div class="role"><i class="fas fa-crown"></i> Auteur des Chinjutsu Break & Créateur du site</div>
+            </div>
+            <div class="team-member">
+                <div class="name">🚀 Josias Ezonga</div>
+                <div class="role"><i class="fas fa-building"></i> CEO de Global Web</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <p style="color: #6a7b9b; font-size: 14px; margin-top: 15px;">
+            <i class="fas fa-fire" style="color: #ff6b00;"></i>
+            La Flamme Interdite - Chinjutsu Break est un site dédié au gaming, offrant des jeux gratuits pour tous.
+            Rejoignez notre communauté et découvrez chaque jour de nouveaux jeux !
+        </p>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <span class="icon-big" id="modalIcon">🎮</span>
+        <h2 id="modalTitle">Nom du jeu</h2>
+        <div class="info-grid" id="modalInfo">
+            <div class="info-item"><div class="label">Plateforme</div><div class="value" id="modalPlatform">-</div></div>
+            <div class="info-item"><div class="label">Taille</div><div class="value" id="modalSize">-</div></div>
+            <div class="info-item"><div class="label">Genre</div><div class="value" id="modalGenre">-</div></div>
+            <div class="info-item"><div class="label">Catégorie</div><div class="value" id="modalCategory">-</div></div>
+        </div>
+        <div id="modalPassword" style="display:none;" class="password-box">🔑 Mot de passe : <span id="modalPasswordText"></span></div>
+        <div class="description" id="modalDesc">Description du jeu.</div>
+        <div class="btn-group">
+            <a href="#" id="modalDownloadLink" target="_blank" class="btn-download"><i class="fas fa-download"></i> Télécharger le jeu</a>
+            <a href="#" id="modalTextureLink" target="_blank" class="btn-texture"><i class="fas fa-image"></i> 📦 Télécharger la Texture</a>
+            <a href="https://gamefaqs.gamespot.com" target="_blank" class="btn-savedata"><i class="fas fa-save"></i> 📁 Télécharger la Savedata (GameFAQs)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+// ========== DONNÉES DES JEUX ==========
+const games = [
+    { id:1, name:"Call Of Duty Roads to Victory", platform:"PSP", size:"138 Mo", genre:"Action, Guerre", category:"Action", desc:"Un FPS de guerre sur PSP avec des missions intenses.", link:"https://www.mediafire.com/file/cqe4q1lhery1n8t/COD-RTV%28BY+SURGE+GAMING%29.7z/file", texture:"", password:"SURGE GAMING", icon:"🔫" },
+    { id:2, name:"Naruto Storm 3", platform:"PSP", size:"500 Mo + 122 Mo (Texture)", genre:"Combat, Aventure", category:"Mangas", desc:"Le célèbre jeu de combat Naruto sur PSP avec texture HD.", link:"https://www.mediafire.com/file/jwmoi951ftp389p/NARUTO+NINJA+STORM+3.7z/file", texture:"https://www.mediafire.com/file/cpzoz7dgvcmdgcc/New_Naruto_storm_3.7z/file", password:"", icon:"🍥" },
+    { id:3, name:"Medal Of Honor Heroes 2", platform:"PSP", size:"184 Mo", genre:"FPS, Guerre", category:"Action", desc:"Jeu de guerre inspiré de la 2ème guerre mondiale, avec des dialogues en français.", link:"https://www.mediafire.com/file/zvahdqh13gdjedj/Medal_of_Honor_Heroes_2_RobWalter.7z/file", texture:"", password:"", icon:"🎖️" },
+    { id:4, name:"EA FC 26", platform:"PSP", size:"1.9-2.4 Go", genre:"Sport, Football", category:"Sports", desc:"Le roi des jeux de foot sur PSP ! Commentaires en français et caméra PS5-like.", link:"https://www.mediafire.com/file/pfo7zc4gmondbp3/EA+SPORTS+FC+26+PSP+ISO+V1+CAMERA+PS5+BY+MPROGAMING.COM.zip", texture:"", password:"", icon:"⚽" },
+    { id:5, name:"Attack on Titan 2", platform:"PSP", size:"3 Go", genre:"Action, Aventure", category:"Mangas", desc:"L'attaque des titans sur PSP ! Affrontez les titans dans ce jeu d'action.", link:"https://www.mediafire.com/file/sz4qiugjjvrw5wb/Attack_on_Titan_2_-_%255BPassword-_aot2psp%255D.rar/file", texture:"", password:"aot2psp", icon:"⚔️" },
+    { id:6, name:"GTA Vice City Stories", platform:"PSP", size:"145 Mo", genre:"Action, Aventure", category:"Aventures", desc:"GTA sur PSP ! Explorez Vice City et accomplissez des missions.", link:"https://www.mediafire.com/file/hppxrevsa4i5kgh/GTA_mod_by_LDS.7z/file", texture:"", password:"", icon:"🚗" },
+    { id:7, name:"Tekken 7", platform:"PSP", size:"250 Mo + 179 Mo (Texture)", genre:"Combat", category:"Combats", desc:"Le célèbre jeu de combat Tekken sur PSP avec textures améliorées.", link:"https://www.mediafire.com/file/cmskwbspc3r7m8m/TEKKEN_7_ISO.7z/file", texture:"https://www.mediafire.com/file/egde6t197n9rlcn/TEKKEN_7.7z/file", password:"", icon:"👊" },
+    { id:8, name:"Socom 3", platform:"PSP", size:"1.67 Go", genre:"FPS, Guerre", category:"Action", desc:"Jeu de guerre en 3D avec des graphismes HD.", link:"https://www.mediafire.com/file/p4sqff9w1sma3sg", texture:"", password:"", icon:"🔫" },
+    { id:9, name:"NBA 2K23", platform:"PSP", size:"Texture uniquement", genre:"Sport, Basketball", category:"Sports", desc:"Texture NBA 2K23 pour PPSSPP.", link:"", texture:"https://www.mediafire.com/file/44so8nulem139f6/NBA+2K23+PSP+BY+AJ+GAMING.zip/file", password:"", icon:"🏀" },
+    { id:10, name:"NBA 2K19", platform:"PSP", size:"672 Mo", genre:"Sport, Basketball", category:"Sports", desc:"NBA 2K19 sur PSP avec mot de passe.", link:"https://drive.google.com/uc?id=1BTlXAmEhHxcLzvxf7Di6Vl3yCMswHP0y&export=download", texture:"", password:"nba tki", icon:"🏀" },
+    { id:11, name:"NBA 2K11", platform:"PSP", size:"56 Mo", genre:"Sport, Basketball", category:"Sports", desc:"NBA 2K11 en version compressée.", link:"https://www.mediafire.com/file/p8qjkbw9h540j7l/%2528Vinay%2529_NBA_PSP_Game.7z/file", texture:"", password:"", icon:"🏀" },
+    { id:12, name:"NBA Street Showdown", platform:"PSP", size:"220 Mo", genre:"Sport, Basketball", category:"Sports", desc:"NBA Street style arcade sur PSP.", link:"https://www.mediafire.com/file/5qir5lj01x0sdhl/NBA_Street_Showdown_by_MarkTV.zip/file", texture:"", password:"", icon:"🏀" },
+    { id:13, name:"NBA Ballers Rebound", platform:"PSP", size:"370 Mo", genre:"Sport, Basketball", category:"Sports", desc:"NBA Ballers sur PSP avec style street.", link:"https://www.mediafire.com/file/39kxap0wu6ajfy5/Super_GamerX_NBA_Ballers_Rebound.7z/file", texture:"", password:"", icon:"🏀" },
+    { id:14, name:"NFS Undercover", platform:"PSP", size:"219 Mo", genre:"Course", category:"Course", desc:"Need For Speed Undercover sur PSP avec codes triche activés.", link:"https://www.mediafire.com/file/cx9az1ky3brbdu7/Need_for_Speed_Undercover_PSP_Highly_Compressed_Game.7z/file", texture:"", password:"", icon:"🏎️" },
+    { id:15, name:"Sims 2", platform:"PSP", size:"383 Mo", genre:"Simulation", category:"Autres", desc:"Les Sims 2 sur PSP.", link:"http://www.mediafire.com/file/4z5ege3c66ok0e9/Los_Sims_2.rar/file", texture:"", password:"", icon:"🏠" },
+    { id:16, name:"Def Jam Fight: The Takeover", platform:"PSP", size:"442 Mo", genre:"Combat", category:"Combats", desc:"Combat de rue avec des rappeurs célèbres.", link:"http://www.mediafire.com/file/vhvdpfarooevn7u/Def_Jam_-_Fight_for_NY_-_The_Takeover.iso/file", texture:"", password:"", icon:"🎤" },
+    { id:17, name:"Resident Evil 4", platform:"PSP", size:"347 Mo", genre:"Horreur, Action", category:"Aventures", desc:"Resident Evil Village version PSP.", link:"https://www.mediafire.com/file/sstup8kuol4r25d/RESIDENT_EVIL_VILLAGE_PSP_VERSION_BY._ABTECH_GAMING.7z/file", texture:"", password:"", icon:"🧟" },
+    { id:18, name:"Naruto Heroes 4", platform:"PSP", size:"469 Mo + 230 Mo (Texture)", genre:"Combat", category:"Mangas", desc:"Naruto Heroes 4 avec texture et savedata.", link:"https://www.mediafire.com/file/rhkaa54v38kp816/MOD+NARUTO+ULTIMATE+NINJA+STORM+HEROES+4+%28Textures%2BSavedata%29.7z?ssl=1", texture:"https://www.mediafire.com/file/rhkaa54v38kp816/MOD+NARUTO+ULTIMATE+NINJA+STORM+HEROES+4+%28Textures%2BSavedata%29.7z?ssl=1", password:"", icon:"🍥" },
+    { id:19, name:"Dragon Ball Xenoverse 2", platform:"PSP", size:"529 Mo + 172 Mo (Texture)", genre:"Combat", category:"Mangas", desc:"Dragon Ball Xenoverse 2 sur PSP avec texture.", link:"https://www.mediafire.com/file/794c4wj1jkzki7q/Dragon+Ball+Z+Tag+Team+Xenoverse+Complete+Edition+3+.iso.7z/file", texture:"http://www.mediafire.com/file/jvcchimyk7t0w12/DBZ+TTT+XENOVERSE+2+textures.zip/file", password:"", icon:"🐉" },
+    { id:20, name:"DBZ Budokai Tenkaichi 4", platform:"PSP", size:"900 Mo", genre:"Combat", category:"Mangas", desc:"Dragon Ball Z Budokai Tenkaichi 4 sur PSP.", link:"https://www.mediafire.com/file/bmgiq2762k2c0mh/super-dragon-ball-heroes-budokai-tenkaichi-final-v4-by-kyle-027-uploadageaqxk0ida.iso", texture:"", password:"", icon:"🐉" },
+    { id:21, name:"Dragon Ball Power Storm", platform:"PSP", size:"787 Mo (1.41 Go après extraction)", genre:"Action, Aventure", category:"Mangas", desc:"Dragon Ball Power Storm - après extraction passe à 1.41 Go.", link:"https://www.mediafire.com/file/tyye7i67x8q9h4n/Dragon_Ball_Power_Storm.zip/file", texture:"", password:"", icon:"🐉" },
+    { id:22, name:"Dragon Ball Diamant", platform:"PSP", size:"628 Mo", genre:"Combat, Aventure", category:"Mangas", desc:"Dragon Ball Diamant sur PSP avec tous les personnages.", link:"https://www.mediafire.com/file/58tshshefdbq8cx/DBZ_TTT_MOD_DRAGON_BALL_DAIMA_PSP_BY_MPROGAMING.COM.zip/file", texture:"", password:"", icon:"💎" },
+    { id:23, name:"Dragon Ball Z Battle of Z", platform:"Vita3K", size:"1.40 Go", genre:"Aventure, Battle", category:"Mangas", desc:"DBZ Battle of Z sur Vita3K.", link:"https://www.mediafire.com/file/vhi3dyw0n8hi2ao/%255BINDapk%255D_Dragon_Ball_Z_Battle_of_Z_%2528USA%2529_%252B_%2528DLC%2529_%255BNoNpDrm%255D_%2528INDapk.com%2529.zip/file", texture:"", password:"", icon:"🐉" },
+    { id:24, name:"Anime War Crossover AF", platform:"PSP", size:"700 Mo", genre:"Combat", category:"Mangas", desc:"Anime War Crossover avec personnages de Jump Force.", link:"https://www.mediafire.com/file/aai5z3hcebkab84/dbz_ttt_crossover_ishiyama_chihiro_07_versi%25C3%25B3n_remake_v1.cso/file", texture:"", password:"", icon:"⚔️" },
+    { id:25, name:"Pirates des Caraïbes", platform:"PSP", size:"93 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Pirates des Caraïbes sur PSP.", link:"https://www.mediafire.com/file/ams1g3tgmpn430p/Pirates_Of_The_Caribbean_At_World%2527s_End_by_GAMEEMO.7z/file", texture:"", password:"", icon:"🏴‍☠️" },
+    { id:26, name:"Batman", platform:"PSP", size:"700 Mo", genre:"Aventure, Crime", category:"Aventures", desc:"Batman sur PSP.", link:"https://www.mediafire.com/file/la1a9e7uujoc01b/Batman_apk_by_OD_GAMING.7z/file", texture:"", password:"", icon:"🦇" },
+    { id:27, name:"Naruto Impact 2", platform:"PC", size:"2.01 Go", genre:"Combat, Action", category:"Mangas", desc:"Naruto Impact 2 sur PC avec Exagear.", link:"https://www.mediafire.com/file/sp6v3zdl18fwchd/Naruto_Shippuden_Ultimate_Ninja_Impact_2_BETA_1.rar/file", texture:"", password:"", icon:"🍥" },
+    { id:28, name:"God of War 2", platform:"PSP", size:"197 Mo", genre:"Action, Aventure", category:"Aventures", desc:"God of War 2 sur PSP.", link:"https://www.mediafire.com/file/j6crf3to2pwlay1/%255B200MB%255D_GOWISO2_%255BDX_Tech_Android%255D.7z/file", texture:"", password:"ANDROKING HINDUSTANI", icon:"⚔️" },
+    { id:29, name:"Tenchu Shadow Assassins", platform:"PSP", size:"776 Mo", genre:"Action, Infiltration", category:"Aventures", desc:"Tenchu Shadow Assassins sur PSP.", link:"https://www.mediafire.com/file/4iknn3ntac8tbtu", texture:"", password:"", icon:"🥷" },
+    { id:30, name:"Dante's Inferno", platform:"PSP", size:"600 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Dante's Inferno sur PSP.", link:"http://www.mediafire.com/file/t6uxh1i7ab7eif1/Dante%2527s_Inferno_by_RoyalGamer.7z/file", texture:"", password:"", icon:"🔥" },
+    { id:31, name:"Resident Evil 6", platform:"Switch", size:"À consulter", genre:"Action, Horreur", category:"Aventures", desc:"Resident Evil 6 sur Switch (Suyu/Yuzu).", link:"https://www.mediafire.com/file_premium/inmj4s4rcsr6hsd/Resident_Evil_6_%2528generasigamers.com%2529.xci/file", texture:"", password:"", icon:"🧟" },
+    { id:32, name:"Soul Calibur Broken Destiny", platform:"PSP", size:"349 Mo", genre:"Combat", category:"Combats", desc:"Soul Calibur Broken Destiny sur PSP.", link:"https://www.mediafire.com/file/6yb6ws70ag7f9ji/Soulcalibur_-_Broken_Destiny_%2528USA%2529_%2528PSP%2529_%2528PSN%2529.7z/file", texture:"", password:"", icon:"⚔️" },
+    { id:33, name:"Mortal Kombat 11", platform:"PSP", size:"106 Mo", genre:"Combat", category:"Combats", desc:"Mortal Kombat 11 sur PSP.", link:"https://www.mediafire.com/file/lsnf3sjlqmjlhpd/Mortal-Kombat-11_NetherRealm.apk/file", texture:"", password:"", icon:"💀" },
+    { id:34, name:"The Warriors", platform:"PSP", size:"À consulter", genre:"Combat, Action", category:"Aventures", desc:"The Warriors sur PSP.", link:"https://www.mediafire.com/file/p02dl9our5gfu5l/The_Warriors_by_KreeTech.7z/file", texture:"", password:"", icon:"🏏" },
+    { id:35, name:"Miami Vice", platform:"PSP", size:"62 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Miami Vice sur PSP.", link:"https://www.mediafire.com/file/ssk0zfj7t2p9ita/Miami_Vice%25E2%2584%25A2_-_The_Game_BY_ET_Gamerz.7z/file", texture:"", password:"SANDYGAMER", icon:"🚗" },
+    { id:36, name:"Jujutsu Kaisen", platform:"PSP", size:"Texture uniquement", genre:"Combat", category:"Mangas", desc:"Jujutsu Kaisen sur PSP avec texture MEGA.", link:"https://www.mediafire.com/file/v4tkua93hh9qfy0/NARUTO+Shippuden+Ultimate+-+Ninja+Heroes+3.7z?ssl=1", texture:"https://mega.nz/file/zE0SVL6L#ht7EQ58FzgpjaVSjRKNwOy9ZfTIC3g0jiRtbF-xTkK8", password:"", icon:"👹" },
+    { id:37, name:"WWE Smackdown VS Raw 2011", platform:"PSP", size:"197 Mo", genre:"Combat, Catch", category:"Sports", desc:"WWE Smackdown VS Raw 2011 sur PSP.", link:"https://www.mediafire.com/file/w1ccxg497cw352b/%255B190MB%255D_WPPSSPP11_%255BDX_Tech_Android%255D.7z/file", texture:"", password:"", icon:"🤼" },
+    { id:38, name:"Avatar", platform:"Android", size:"100 Mo (4+96)", genre:"Action, Aventure", category:"Aventures", desc:"Avatar sur Android avec OBB.", link:"https://www.mediafire.com/file/4lb45ot3157ti5z/APKGAMERS.org_AVATARHD2018.apk/file", texture:"https://www.mediafire.com/file/qmy9ccjmzhu72cj/APKGAMERS.org_AVATARHD2018.zip/file", password:"apkgamers.org", icon:"🌍" },
+    { id:39, name:"MTX Mototrax", platform:"PSP", size:"71 Mo", genre:"Course", category:"Course", desc:"Motocross freestyle sur PSP.", link:"https://www.mediafire.com/file/p1p1icqb0jjj04t/MTX_MototraX_%25281%2529.7z/file", texture:"", password:"", icon:"🏍️" },
+    { id:40, name:"FIFA Street Volta 2023", platform:"PSP", size:"250 Mo + Texture", genre:"Sport, Football", category:"Sports", desc:"FIFA Street avec texture pour Volta 2023.", link:"https://www.mediafire.com/file/h515ynfo2zbj3p7/FIFA_Street_2_ISO_mprogaming.com.zip/file", texture:"https://www.mediafire.com/file/9be1upk7r1knk96/FIFA_Street_2_SAVE_DATA_%252B_TEXTURES_mprogaming.com.zip/file", password:"", icon:"⚽" },
+    { id:41, name:"Naruto Storm TRILOGY", platform:"PSP", size:"Texture 122 Mo", genre:"Combat", category:"Mangas", desc:"Naruto Storm TRILOGY (nécessite Naruto Impact CSO).", link:"", texture:"https://www.mediafire.com/file/cpzoz7dgvcmdgcc/New_Naruto_storm_TRILOGY.7z/file", password:"", icon:"🍥" },
+    { id:42, name:"Naruto Storm 4", platform:"PSP", size:"906 Mo + 200 Mo (Texture)", genre:"Combat", category:"Mangas", desc:"Naruto Storm 4 sur PSP avec texture et savedata.", link:"https://www.mediafire.com/file/e8xxzpo3d0tz122/Naruto_Shippuden_Ultimate_Ninja_Impact_USA_PSP-PLAYASiA.7z/file", texture:"https://www.mediafire.com/file/uct1yejy87fuixc/%255BDs1099%255D_Ultimate_Ninja_Storm_4_Modpack_v1.rar/file", password:"", icon:"🍥" },
+    { id:43, name:"Ben 10 Vilgax Attaque", platform:"PSP", size:"764 Mo (175 Mo compressé)", genre:"Action, Aventure", category:"Aventures", desc:"Ben 10 Vilgax Attaque sur PSP.", link:"https://www.mediafire.com/file/z3m62rs5fzv8x88/BEN_10_VILGAXATTACKS_BY_TECHNOLOGY_KING.7z/file", texture:"", password:"", icon:"🟢" },
+    { id:44, name:"Iron Man 2", platform:"PSP", size:"À consulter", genre:"Action", category:"Aventures", desc:"Iron Man 2 sur PSP.", link:"https://www.mediafire.com/file/w1h5hnrnwd9piet/IRONMAN_2_PSP_BY_BLADE_X.7z/file", texture:"", password:"", icon:"🦾" },
+    { id:45, name:"Naruto Akatsuki Rising", platform:"PSP", size:"472 Mo", genre:"Combat", category:"Mangas", desc:"Naruto Shippuden Legends Akatsuki Rising.", link:"https://m.coolrom.com.au/roms/psp/45605/Naruto_Shippuden_-_Legends_-_Akatsuki_Rising.php", texture:"", password:"", icon:"🍥" },
+    { id:46, name:"Boruto Next Generations", platform:"PSP", size:"158 Mo", genre:"Combat", category:"Mangas", desc:"Boruto Naruto Next Generations sur PSP.", link:"http://www.mediafire.com/file/0l3mroq2joa9cwj/Naruto_-_Ultimate_Ninja_Heroes.7z/file", texture:"", password:"", icon:"🍥" },
+    { id:47, name:"Tekken 7 MOD", platform:"PSP", size:"170 Mo", genre:"Combat", category:"Combats", desc:"Tekken 7 MOD sur PSP.", link:"https://drive.google.com/file/d/1xjyD0qypvcp-GrfopvrxZ8uCon5keH26/view", texture:"", password:"", icon:"👊" },
+    { id:48, name:"MediEvil Resurrection", platform:"PSP", size:"540 Mo", genre:"Action, Aventure", category:"Aventures", desc:"MediEvil Resurrection sur PSP.", link:"https://drive.google.com/file/d/18vk6APAaWi2k3I4yTG-KVkRZXNcRbRZb/view", texture:"", password:"", icon:"💀" },
+    { id:49, name:"Pocket Racers", platform:"PSP", size:"94 Mo", genre:"Course", category:"Course", desc:"Pocket Racers sur PSP.", link:"http://www.mediafire.com/file/ajzepaf9a6usxtt/Pocket_Racers_By_Super_GamerX_%2528Vinay%2529.7z/file", texture:"", password:"", icon:"🏎️" },
+    { id:50, name:"Transformers The Game", platform:"PSP", size:"327 Mo", genre:"Action", category:"Aventures", desc:"Transformers The Game sur PSP.", link:"https://drive.google.com/file/d/1XQ2yOv7muEVe2UoVoXsIbXg2a_6tYo1d/view", texture:"", password:"", icon:"🤖" },
+    { id:51, name:"SOCOM Fireteam Bravo", platform:"PSP", size:"34 Mo", genre:"FPS", category:"Action", desc:"SOCOM U.S. Navy SEALS Fireteam Bravo.", link:"http://www.mediafire.com/file/hnjx59h6awdrxxw/SOCOM_U.S._Navy_SEALs_Fireteam_Bravo.7z/file", texture:"", password:"", icon:"🔫" },
+    { id:52, name:"Neopets Petpet Adventures", platform:"PSP", size:"340 Mo", genre:"Aventure", category:"Aventures", desc:"Neopets Petpet Adventures sur PSP.", link:"https://drive.google.com/file/d/1NDHzwlsUo2Acqg4PXYrNIxjBUWdvpEaU/view", texture:"", password:"", icon:"🐾" },
+    { id:53, name:"The Red Star", platform:"PSP", size:"130 Mo", genre:"Action, Combat", category:"Combats", desc:"The Red Star sur PSP.", link:"https://drive.google.com/file/d/1VUa_Cegv5GF2ZhoakgujHEremFoWvAYr/view", texture:"", password:"", icon:"⭐" },
+    { id:54, name:"Hajime No Ippo", platform:"PSP", size:"173 Mo", genre:"Combat", category:"Sports", desc:"Hajime No Ippo (boxe) sur PSP.", link:"https://drive.google.com/file/d/1pG2ZyF7R974i8PTxDC9M5ghvZbz0ap1u/view", texture:"", password:"", icon:"🥊" },
+    { id:55, name:"Hysteria Project 1", platform:"PSP", size:"73 Mo", genre:"Horreur, Aventure", category:"Aventures", desc:"Hysteria Project 1 sur PSP.", link:"http://www.mediafire.com/file/p12tnjhpnwbv9qp/SuperGamerX%2528Hysteria_Project_1%2529.7z/file", texture:"", password:"", icon:"👻" },
+    { id:56, name:"Hysteria Project 2", platform:"PSP", size:"80 Mo", genre:"Horreur, Aventure", category:"Aventures", desc:"Hysteria Project 2 sur PSP.", link:"https://drive.google.com/file/d/1Mi1yd_SZBxUJFvnbDRJDVSvAEoqgYK35/view", texture:"", password:"", icon:"👻" },
+    { id:57, name:"Downhill Domination MOD", platform:"PSP", size:"100 Mo", genre:"Course", category:"Course", desc:"Downhill Domination MOD sur PSP.", link:"https://www.mediafire.com/file/0mk8w7d8iv6hoir/Downhill_Domination_PPSSPP.zip/file", texture:"", password:"", icon:"🚵" },
+    { id:58, name:"Fight Night Round 3", platform:"PSP", size:"150 Mo", genre:"Sport, Boxe", category:"Sports", desc:"Fight Night Round 3 sur PSP.", link:"https://www.mediafire.com/file/abqdv66irid6syd/FIGHT-NIGHT-ROUND-3-by-GAMMEEMO.7z/file", texture:"", password:"", icon:"🥊" },
+    { id:59, name:"Monster Hunter 3", platform:"PSP", size:"129 Mo", genre:"Aventure, Combat", category:"Aventures", desc:"Monster Hunter 3 sur PSP.", link:"https://www.mediafire.com/file/de8sfb23s8rdi58/Monster_Hunter_By_RehangZ_YT.7z/file", texture:"", password:"", icon:"🐉" },
+    { id:60, name:"Asphalt Urban GT 2", platform:"PSP", size:"45 Mo", genre:"Course", category:"Course", desc:"Asphalt Urban GT 2 sur PSP.", link:"https://www.mediafire.com/file/8xg8lkzi2g6j1nn/Asphalt_-_Urban_GT_2.7z/file", texture:"", password:"", icon:"🏎️" },
+    { id:61, name:"Gods Eater Burst", platform:"PSP", size:"744 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Gods Eater Burst sur PSP.", link:"https://www.mediafire.com/file/rsk3qefhxmj4654/GODS_EATER_BURST_BY_MITSU_GAMING.7z/file", texture:"", password:"", icon:"🗡️" },
+    { id:62, name:"Danger Girl", platform:"ePSXe", size:"6 Mo", genre:"Aventure", category:"Aventures", desc:"Danger Girl sur ePSXe (PS1).", link:"http://disk.yandex.ru/d/OUMGLcQ84TUbR", texture:"", password:"", icon:"👩" },
+    { id:63, name:"007 From Russia With Love", platform:"PSP", size:"66 Mo", genre:"Action", category:"Action", desc:"007 From Russia With Love sur PSP.", link:"https://www.mediafire.com/file/7j7s4zszlr74shz/007.7z/file", texture:"", password:"", icon:"🔫" },
+    { id:64, name:"God of War 4", platform:"Android", size:"200 Mo", genre:"Combat, Aventure", category:"Aventures", desc:"God of War 4 sur Android.", link:"https://www.mediafire.com/file/4wmr0xdajc77hoz/GOD+OF+WAR+4.zip/file", texture:"", password:"", icon:"⚔️" },
+    { id:65, name:"Miraculous Paris Under Siege", platform:"Switch", size:"2.38 Go", genre:"Aventures, Combat", category:"Aventures", desc:"Miraculous Paris Under Siege sur Switch (Yuzu).", link:"https://www.mediafire.com/file/bqlgvbz4iaarhav/Mir-P-Un-S+By+Jeiner+YT+(01000AE01E47A000)(v0)(US).zip/file", texture:"", password:"", icon:"🐞" },
+    { id:66, name:"Bleach Heat the Soul 6", platform:"PSP", size:"471 Mo", genre:"Combat", category:"Mangas", desc:"Bleach Heat the Soul 6 sur PSP.", link:"https://www.mediafire.com/file/rz4k2r1tc00msy5/MajoGamezZone_%2528_Bleach_Heat_the_Soul_6_%2528Asia%2529.zip/file", texture:"", password:"", icon:"⚔️" },
+    { id:67, name:"WWE All Stars", platform:"PSP", size:"100 Mo", genre:"Combat, Catch", category:"Sports", desc:"WWE All Stars sur PSP en français.", link:"https://www.mediafire.com/file/xsu4fox028e12d1/WWE_ALL_STARS.7z/file", texture:"", password:"", icon:"🤼" },
+    { id:68, name:"Lego Star Wars 2", platform:"PSP", size:"600 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Lego Star Wars 2 sur PSP.", link:"https://www.mediafire.com/file/nmrjwdavjg4p4rb/ATT_Lego_Star_Wars_II.7z/file", texture:"", password:"", icon:"🧱" },
+    { id:69, name:"Lego Star Wars 3", platform:"PSP", size:"500 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Lego Star Wars 3 sur PSP.", link:"https://www.mediafire.com/file/zbmo4023iqrq1xq/Lego%252Bstar%252Bwars%252Blll.7z/file", texture:"", password:"", icon:"🧱" },
+    { id:70, name:"Dead to Right Reckoning", platform:"PSP", size:"26.74 Mo", genre:"Action, Tir", category:"Action", desc:"Dead to Right Reckoning sur PSP.", link:"https://www.mediafire.com/file/hszwcv7y7fhevi3/dead-to-rights-reckoning_%2523mastermindgamerz.7z/file", texture:"", password:"", icon:"🔫" },
+    { id:71, name:"Hunt Zone Battle Royal", platform:"Android", size:"100 Mo", genre:"Tir, Battle Royale", category:"Action", desc:"Hunt Zone Battle Royal sur Android.", link:"https://www.mediafire.com/", texture:"", password:"", icon:"🔫" },
+    { id:72, name:"Power Rangers", platform:"PSP", size:"À consulter", genre:"Combat", category:"Combats", desc:"Power Rangers sur PSP avec texture.", link:"https://www.mediafire.com/view/hvqhedjl6az1owb", texture:"https://www.mediafire.com/download/ui7dublstbt1xy6", password:"", icon:"⚡" },
+    { id:73, name:"Naruto Ultimate Ninja Storm", platform:"Android", size:"Mod Menu", genre:"Combat", category:"Mangas", desc:"Naruto Ultimate Ninja Storm sur Android avec Mod Menu.", link:"https://www.mediafire.com/file/fd03wsp9zvdxxzr/Ultimate-Ninja-Storm-v1.0.13-mod-menu.apk/file", texture:"", password:"", icon:"🍥" },
+    { id:74, name:"Burnout Legends", platform:"PSP", size:"62 Mo", genre:"Course", category:"Course", desc:"Burnout Legends sur PSP.", link:"http://www.mediafire.com/file/9wkc6ne5us1dh4a/Burnout_Legends_ZikrizikZ_.7z/file", texture:"", password:"", icon:"🏎️" },
+    { id:75, name:"Kamen Rider", platform:"PSP", size:"120 Mo", genre:"Combat, Action", category:"Combats", desc:"Kamen Rider sur PSP.", link:"http://www.mediafire.com/file/92xsamcremb4ad5/Fourze.7z/file", texture:"", password:"Pawss-RetroKnight", icon:"🦸" },
+    { id:76, name:"MOTOGP", platform:"PSP", size:"43 Mo", genre:"Course", category:"Course", desc:"MOTOGP sur PSP.", link:"http://www.mediafire.com/file/2pmr3kbl1rdbnba/motogp.7z/file", texture:"", password:"Pawss-master OF game", icon:"🏍️" },
+    { id:77, name:"Pac-Man World Rally", platform:"PSP", size:"28 Mo", genre:"Course", category:"Course", desc:"Pac-Man World Rally sur PSP.", link:"http://www.mediafire.com/file/9syx1mmbwug1jq3/Super_GamerX_%2528_Pac-Man_World_Rally%2529.7z/file", texture:"", password:"", icon:"🟡" },
+    { id:78, name:"TNA Impact", platform:"PSP", size:"29 Mo", genre:"Combat, Catch", category:"Sports", desc:"TNA Impact sur PSP.", link:"http://www.mediafire.com/file/5ujyz9vucf9mmfj/TNA_IMPACT_BY_ANDROGAMER.7z/file", texture:"", password:"ANDROGAMER TNA", icon:"🤼" },
+    { id:79, name:"Coded Arms", platform:"PSP", size:"30 Mo", genre:"FPS", category:"Action", desc:"Coded Arms sur PSP.", link:"http://www.mediafire.com/file/p6586s7ns5nqjhm/Coded_Arms.7z/file", texture:"", password:"", icon:"🔫" },
+    { id:80, name:"4x4 Jam Racing", platform:"PSP", size:"44 Mo", genre:"Course", category:"Course", desc:"4x4 Jam Racing sur PSP.", link:"http://www.mediafire.com/file/2avnra3cwxjynf4/gamerztv.com%25284x4_Jam_-_Racing_Game%2529.7z/file", texture:"", password:"", icon:"🚙" },
+    { id:81, name:"Hellboy", platform:"PSP", size:"126 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Hellboy sur PSP.", link:"http://www.mediafire.com/file/wrnv5xvt23a34er/Hellboy_-_The_Science_of_Evil.7z/file", texture:"", password:"", icon:"👿" },
+    { id:82, name:"Burnout Dominator", platform:"PSP", size:"50 Mo", genre:"Course", category:"Course", desc:"Burnout Dominator sur PSP.", link:"http://www.mediafire.com/file/7odbc6smxw1l2gw/Burnout_Dominator.7z/file", texture:"", password:"", icon:"🏎️" },
+    { id:83, name:"NFS Underground", platform:"PSP", size:"97 Mo", genre:"Course", category:"Course", desc:"Need For Speed Underground sur PSP.", link:"http://www.mediafire.com/file/c988ltko6g63907/Need_For_Speed_Underground_-_FEHENDRA_BLOG.rar/file", texture:"", password:"", icon:"🏎️" },
+    { id:84, name:"Lego Star Wars 3 (83Mo)", platform:"PSP", size:"83 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Lego Star Wars 3 version compressée.", link:"http://www.mediafire.com/file/7elu7jueacjl3d5/LG_Star_Wars_III_The_Clone_Wars.7z/file", texture:"", password:"", icon:"🧱" },
+    { id:85, name:"Spider Man", platform:"PSP", size:"144 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Spider Man sur PSP.", link:"http://www.mediafire.com/file/6iltcpvioyv9o0t/V-SPIDER.7z/file", texture:"", password:"", icon:"🕷️" },
+    { id:86, name:"Red Dead Revolver", platform:"PS2", size:"À consulter", genre:"Cowboy, Action", category:"Action", desc:"Red Dead Revolver sur PS2 (AetherSx2).", link:"https://www.mediafire.com/file/bmur6tgoczy44n2/7-zMjkClolPi.rar/file", texture:"", password:"", icon:"🤠" },
+    { id:87, name:"Guitar Hero 3 Legends of Rock", platform:"PSP", size:"596 Mo", genre:"Musique", category:"Autres", desc:"Guitar Hero 3 Legends of Rock sur PSP.", link:"http://www.mediafire.com/file/ayc0sdsossuqqhf/Guitar_Hero_III_Legends_Of_Rock_PPSSPP.zip/file", texture:"", password:"", icon:"🎸" },
+    { id:88, name:"Castlevania Lords of Shadow 2", platform:"PS3", size:"4 Go", genre:"Action, Aventure", category:"Aventures", desc:"Castlevania Lords of Shadow 2 sur PS3 (APS3E).", link:"https://romsfun.com/download/castlevania-lords-of-shadow-2-id2-61867/2", texture:"", password:"", icon:"🧛" },
+    { id:89, name:"DBZ TTT Mod Madness of Dimension", platform:"PSP", size:"À consulter", genre:"Combat", category:"Mangas", desc:"DBZ TTT Mod Madness of Dimension sur PSP.", link:"https://www.mediafire.com/file/6lfwv5njvd8gof3/DBZ_DIMENSSION_OF_MADNESS.cso/file", texture:"", password:"", icon:"🐉" },
+    { id:90, name:"Marvel Avengers", platform:"PSP", size:"862 Mo", genre:"Action, Combat", category:"Aventures", desc:"Marvel Avengers sur PSP.", link:"https://ww.mediafire.com/file/dndk4m2x2x7zsem/Marvel_avengers_BY_TECHNO_GUY.7z/file", texture:"", password:"TECHNO GUY IS BEST", icon:"🦸" },
+    { id:91, name:"Captain America Super Soldier", platform:"Wii", size:"À consulter", genre:"Action, Aventure", category:"Aventures", desc:"Captain America Super Soldier sur Wii (Dolphin).", link:"https://www.mediafire.com/file/207uyk1dj1v2w77/[INDapk]+Captain+America+-+Super+Soldier+(USA)+(En,Fr,Es)+(INDapk.com).wbfs/file", texture:"", password:"", icon:"🦸" },
+    { id:92, name:"Iron Man 2 (218Mo)", platform:"PSP", size:"218 Mo", genre:"Action", category:"Aventures", desc:"Iron Man 2 sur PSP.", link:"https://www.mediafire.com/file/mrcyji5mtg366si/IRON_MAN_2_PPSSPP_SGX.7z/file", texture:"", password:"", icon:"🦾" },
+    { id:93, name:"Dragon Ball Xenoverse 3", platform:"PSP", size:"500 Mo", genre:"Combat, Aventure", category:"Mangas", desc:"Dragon Ball Xenoverse 3 sur PSP.", link:"https://www.mediafire.com/file/794c4wj1jkzki7p/Dragon+Ball+Z+Tag+Team+Xenoverse+Complete+Edition+3+.iso.7z/file", texture:"", password:"", icon:"🐉" },
+    { id:94, name:"The Simpsons", platform:"PSP", size:"200 Mo", genre:"Action, Aventure", category:"Aventures", desc:"The Simpsons sur PSP.", link:"https://www.mediafire.com/file/zp1g5m8cmda0dex/The_Simpsons_SupergamerX.7z/file", texture:"", password:"", icon:"🍩" },
+    { id:95, name:"Spider Man Friend or Foe", platform:"PSP", size:"100 Mo", genre:"Action, Aventure", category:"Aventures", desc:"Spider Man Friend or Foe sur PSP.", link:"https://www.mediafire.com/file/dagdf7e0qicx9dn/Spiderman+Friend+Or+Foe+By+SGX.rar/file", texture:"", password:"", icon:"🕷️" }
+];
+
+// ========== FONCTIONS ==========
+function renderGames(filteredGames, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    filteredGames.forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'game-card';
+        const platformClass = game.platform.toLowerCase().replace(/[^a-z]/g,'');
+        card.innerHTML = `
+            <span class="badge ${platformClass}">${game.platform}</span>
+            <span class="icon">${game.icon || '🎮'}</span>
+            <h4>${game.name}</h4>
+            <div class="platform">${game.platform} • ${game.size}</div>
+        `;
+        card.onclick = () => openModal(game);
+        container.appendChild(card);
+    });
+}
+
+function filterGames() {
+    const search = document.getElementById('searchInput').value.toLowerCase().trim();
+    const category = document.getElementById('categoryFilter').value;
+    const platform = document.getElementById('platformFilter').value;
+
+    let filtered = games.filter(game => {
+        const matchName = game.name.toLowerCase().includes(search);
+        const matchCategory = category === 'all' || game.category === category;
+        const matchPlatform = platform === 'all' || game.platform === platform;
+        return matchName && matchCategory && matchPlatform;
+    });
+
+    renderGames(filtered, 'gamesContainer');
+    document.getElementById('gameCount').textContent = games.length;
+
+    const cats = ['Mangas','Sports','Aventures','Combats'];
+    const catIds = ['gamesMangas','gamesSports','gamesAventures','gamesCombats'];
+    cats.forEach((cat, i) => {
+        const g = games.filter(game => game.category === cat);
+        renderGames(g, catIds[i]);
+    });
+}
+
+function openModal(game) {
+    document.getElementById('modalIcon').textContent = game.icon || '🎮';
+    document.getElementById('modalTitle').textContent = game.name;
+    document.getElementById('modalPlatform').textContent = game.platform;
+    document.getElementById('modalSize').textContent = game.size;
+    document.getElementById('modalGenre').textContent = game.genre;
+    document.getElementById('modalCategory').textContent = game.category;
+    document.getElementById('modalDesc').textContent = game.desc || 'Description non disponible.';
+    document.getElementById('modalDownloadLink').href = game.link || '#';
+
+    // Texture
+    const texBtn = document.getElementById('modalTextureLink');
+    if (game.texture && game.texture.length > 0) {
+        texBtn.style.display = 'flex';
+        texBtn.href = game.texture;
+    } else {
+        texBtn.style.display = 'none';
+    }
+
+    const pwdDiv = document.getElementById('modalPassword');
+    if (game.password && game.password.length > 0) {
+        pwdDiv.style.display = 'block';
+        document.getElementById('modalPasswordText').textContent = game.password;
+    } else {
+        pwdDiv.style.display = 'none';
+    }
+
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.querySelectorAll('#mainHeader button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('#mainHeader button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const pageId = this.dataset.page;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('gameCount').textContent = games.length;
+    filterGames();
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
